@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>AmoYa1, ha2 ko pelong yaka</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+            font-family: 'Sacramento', cursive;
+            text-align:center;
+            background:#fff;
+        }
+
+        #container{
+            margin-top:40px;
+        }
+
+        #question{
+            font-size:40px;
+            margin-bottom:20px;
+        }
+
+        button{
+            padding:12px 25px;
+            font-size:20px;
+            margin:10px;
+            cursor:pointer;
+        }
+
+        #image-container img{
+            width:250px;
+            margin-bottom:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="container">
+
+    <div id="image-container"></div>
+
+    <div id="text-container">
+        <div id="question">
+            AmoYaone Ntuli, will you be my Valentine?
+        </div>
+
+        <div id="options">
+            <button id="yesBtn" onclick="selectOption('yes')">
+                Yebo Sthandwa
+            </button>
+
+            <button id="noBtn" onclick="selectOption('no')">
+                Ungazongihlanyela
+            </button>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+/* -------------------------
+   BUTTON LOGIC
+------------------------- */
+function selectOption(option){
+
+    if(option === 'yes'){
+        flashRainbowColors(function(){
+            displayHeart();
+        });
+    }
+
+    else if(option === 'no'){
+        let noBtn = document.getElementById('noBtn');
+        noBtn.innerText = "Ahh Ngiyacela 😭";
+
+        let yesBtn = document.getElementById('yesBtn');
+        let current = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+        yesBtn.style.fontSize = (current * 1.5) + 'px';
+    }
+}
+
+
+/* -------------------------
+   RAINBOW FLASH
+------------------------- */
+function flashRainbowColors(callback){
+
+    const colors = ['#ff0000','#ff7f00','#ffff00','#00ff00','#0000ff','#4b0082','#9400d3'];
+
+    let i = 0;
+
+    const interval = setInterval(()=>{
+        document.body.style.backgroundColor = colors[i];
+        i = (i + 1) % colors.length;
+    },200);
+
+    setTimeout(()=>{
+        clearInterval(interval);
+        document.body.style.backgroundColor = '';
+        callback();
+    },2000);
+}
+
+
+/* -------------------------
+   IMAGE FUNCTIONS
+------------------------- */
+function displayCat(){
+    const img = new Image();
+    img.src = "SHREK.jpg";   // your first image
+    img.alt = "Cute image";
+
+    document.getElementById('image-container').appendChild(img);
+}
+
+function displayHeart(){
+    const container = document.getElementById('image-container');
+    container.innerHTML = "";
+
+    const img = new Image();
+    img.src = "Thank you sthandwa (1).gif";
+    img.alt = "Love image";
+
+    container.appendChild(img);
+
+    document.getElementById('options').style.display = "none";
+}
+
+
+/* Load first image */
+displayCat();
+</script>
+
+</body>
+</html>
